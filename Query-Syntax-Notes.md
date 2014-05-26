@@ -4,7 +4,7 @@
 * [done] `#number` is treated as a channel number: `#14` (channel 14)
 * [done] `#[number-number]` is a range: `#10-20` (channels 10-20)
 * `@parameter=value` selects all devices where the parameter is equal to value
-    * This selector is slightly problematic as parameter values can vary greatly and new parameters can be added over time. At the moment, only float OpenLLTypes are allowed. As new types are created, this syntax will be updated.
+    * This selector is slightly problematic as parameter values can vary greatly and new parameters can be added over time. At the moment, only float LumiverseTypes are allowed. As new types are created, this syntax will be updated.
     * To compare floats, `value` must end with `f`. Ex: `@intensity=0.5f`.
     * `@parameter=` syntax also handles >=, <=, <, > for numeric types.
 * [done] `$metadata=value` selects all devices where the metadata parameter is equal to value
