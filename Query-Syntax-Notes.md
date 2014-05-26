@@ -1,4 +1,4 @@
-# Notes on OLL query syntax:
+# Notes on Lumiverse query syntax:
 * [done] strings with no special characters are treated as IDs
 * [done] multiple selectors can be combined with a comma
 * [done] `#number` is treated as a channel number: `#14` (channel 14)
