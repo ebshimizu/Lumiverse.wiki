@@ -16,7 +16,9 @@ This is a JSON file containing information about dumiverse and its dependencies.
 
 ## node_make.py
 This is a python script that you can run to set up and build the module that will make native library calls to the Arnold renderer. To use it, execute the following command:
+    
     python node_make.py -i <path_to_arnold_include_dir> -l <path_to_arnold_lib>
+
 node_make.py will use the include path and library path you gave it to output a `binding.gyp` file that node uses to determine how to build the dumiverse module. If for some reason you intend to be calling `python node_make.py` more than once, you can set environment variables `ARNOLD_PATH_INCLUDE` and `ARNOLD_PATH_LIB` to avoid having to pass the same parameters every time you build the project.
 
 *IMPORTANT NOTE:* As of 4/13/2016, this script does not work on windows. Apparently windows can't find the node-gyp executable if you execute `call(["node-gyp", "clean"])` in Python. In addition, for some reason Windows has trouble resolving some symbols in the linking phase when the module is being built. This server has only been tested in a Unix environment anyways, so you're probably safer just staying in Unix land for now. It would be very good to get this fixed for testing purposes though.
