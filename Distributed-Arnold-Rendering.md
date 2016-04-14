@@ -12,7 +12,7 @@ Lumiverse now supports making distributed Arnold rendering calls to remote serve
 In order to use distributed rendering, you should first set up your remote rendering server. To do so, navigate to the Lumiverse repository and open the Dumiverse folder in `source/LumiverseCore/Simulation/Dumiverse`. In there you'll see the following files:
 
 ## package.json
-This is a JSON file containing information about dumiverse and its dependencies. Run `npm build` in the directory containing package.json to install the npm dependencies that dumiverse requires.
+This is a JSON file containing information about dumiverse and its dependencies. Run `npm build` in the directory containing package.json to install the npm dependencies that dumiverse requires. If for some reason not all of the dependencies are installed automatically just install whichever ones you need with `npm install <dependency>`.
 
 ## node_make.py
 This is a python script that you can run to set up and build the module that will make native library calls to the Arnold renderer. To use it, execute the following command:
@@ -39,3 +39,31 @@ where `port` is the port number that the server will listen on, and `path to plu
     node dumiverse.js 3000 "/usr3/dcv/MtoA/plug-ins;/usr3/dcv/MtoA/shaders;/home/dcv/Lumiverse/Lumiverse/source/LumiverseCore/lib/arnold/Driver"
 
 # Using in Lumiverse
+To use the distributed Arnold renderer in Lumiverse, we need to specify that we want to use a distributed renderer in our rig. Here is an example of a rig file that uses the distributed renderer:
+```
+{
+	"version" : "2.2",
+	"refreshRate" : 40,
+	"devices" : {
+            // devices here
+	},
+	"patches" : {
+		"arnold" : {
+			"type" : "ArnoldAnimationPatch",
+			"sceneFile" : "C:/Users/Dcver_000/Desktop/CMU/Classes/s2016/independent_study/Test/LumiverseTest/LumiverseTest/test_dist.ass",
+			"predictive" : 0,
+			"gamma" : 2.2,
+			"lights" : {},
+            "arnoldParamMaps": { },
+            "distributed": {
+              "host": "muir.graphics.cs.cmu.edu",
+              "port": 3000,
+              "outputPath":  "/usr3/dcv/test.exr"
+            }
+		}
+	}
+}
+```
+Notice the distributed block in the "arnold" block. As you can see, `host` specifies the hostname of the remote renderer, `port` specifies the port number that the remote renderer is listening on, and `outputPath` is an *optional* parameter that tells the remote renderer where it should look to clean up any output files that arnold creates from the ass file (can I remove this on the remote renderer side?). If you leave it out, the remote renderer will still work.
+
+That's all there is to it! If the remote render server is running, you can use any patch that extends `ArnoldPatch` and all your rendering will happen on the remote server.
