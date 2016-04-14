@@ -36,7 +36,9 @@ This file is consumed by swig to create a file that is used by node-gyp when bui
 Finally, this is the node web server code. It contains the code for listening to API endpoints, and making native calls to C++ libraries for rendering. Now that you're done building the dumiverse node module, you can start up the web server by executing the command:
     node dumiverse <port> <path to plugins dir>
 where `port` is the port number that the server will listen on, and `path to plugins dir` is a string containing all of the paths that Arnold will search for when loading plugins for rendering. Here is an example call:
+
     node dumiverse.js 3000 "/usr3/dcv/MtoA/plug-ins;/usr3/dcv/MtoA/shaders;/home/dcv/Lumiverse/Lumiverse/source/LumiverseCore/lib/arnold/Driver"
+
 
 # Using in Lumiverse
 To use the distributed Arnold renderer in Lumiverse, we need to specify that we want to use a distributed renderer in our rig. Here is an example of a rig file that uses the distributed renderer:
