@@ -39,6 +39,20 @@ where `port` is the port number that the server will listen on, and `path to plu
 
     node dumiverse.js 3000 "/usr3/dcv/MtoA/plug-ins;/usr3/dcv/MtoA/shaders;/home/dcv/Lumiverse/Lumiverse/source/LumiverseCore/lib/arnold/Driver"
 
+## Textures and other resources
+The .ass file you want to render is being rendered on the remote server. That being said, any textures listed in the .ass file have to be the full path to the texture on the *remote rendering side*. For example:
+MayaFile
+```
+{
+ name file1
+ coverage 1 1
+ translateFrame 0 0
+ rotateFrame 0
+ // ...
+ filename "/usr3/dcv/textures/floor_black_tile.jpg"
+ // ...
+}
+```
 
 # Using in Lumiverse
 To use the distributed Arnold renderer in Lumiverse, we need to specify that we want to use a distributed renderer in our rig. Here is an example of a rig file that uses the distributed renderer:
