@@ -40,7 +40,7 @@ where `port` is the port number that the server will listen on, and `path to plu
     node dumiverse.js 3000 "/usr3/dcv/MtoA/plug-ins;/usr3/dcv/MtoA/shaders;/home/dcv/Lumiverse/Lumiverse/source/LumiverseCore/lib/arnold/Driver"
 
 ## Textures and other resources
-The .ass file you want to render is being rendered on the remote server. Therefore, any textures listed in the .ass file have to provide the full path to the texture on the *remote rendering side*. For example:
+The .ass file you want to render is being rendered on the remote server. Therefore, any textures or other files listed in the .ass file have to provide the full path to the file on the *remote rendering side*. For example:
 ```
 MayaFile
 {
