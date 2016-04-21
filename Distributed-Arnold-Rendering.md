@@ -60,7 +60,7 @@ MayaFile
 }
 ```
 ## Plugins
-There's some weird issue where plugins aren't being loaded on the first set of calls to the renderer (i.e. the first run through of a test). If you keep the renderer running it should be fine on future requests. Need to figure out what's going on here (obviously).
+There's some weird issue where plugins aren't being loaded on the first set of calls to the renderer (i.e. the first run through of a test). If you keep the renderer running it should be fine on future requests. Need to figure out what's going on here (obviously). In any case, in your rig JSON where you define the patch that uses distributed rendering, the pluginDir should list the plugins on the remote renderer (the remote renderer will load the plugins listed there when it initializes arnold).
 
 
 # Using in Lumiverse
