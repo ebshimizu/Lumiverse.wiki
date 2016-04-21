@@ -40,13 +40,14 @@ This file is consumed by swig to create a file that is used by node-gyp when bui
 
 ## dumiverse.js
 Finally, this is the node web server code. It contains the code for listening to API endpoints, and making native calls to C++ libraries for rendering. Now that you're done building the dumiverse node module, you can start up the web server by executing the command:
-    node dumiverse <port> <path to plugins dir>
-where `port` is the port number that the server will listen on, and `path to plugins dir` is a string containing all of the paths that Arnold will search for when loading plugins for rendering. Here is an example call:
+    node dumiverse <port>
+where `port` is the port number that the server will listen on for requests. Here is an example call:
 
-    node dumiverse.js 3000 "/usr3/dcv/MtoA/plug-ins;/usr3/dcv/MtoA/shaders;/home/dcv/Lumiverse/Lumiverse/source/LumiverseCore/lib/arnold/Driver"
+    node dumiverse.js 3000
 
 ## Textures and other resources
 The .ass file you want to render is being rendered on the remote server. Therefore, any textures or other files listed in the .ass file have to provide the full path to the file on the *remote rendering side*. For example:
+
 ```
 MayaFile
 {
@@ -58,6 +59,9 @@ MayaFile
  // ...
 }
 ```
+## Plugins
+There's some weird issue where plugins aren't being loaded on the first set of calls to the renderer (i.e. the first run through of a test). If you keep the renderer running it should be fine on future requests. Need to figure out what's going on here (obviously).
+
 
 # Using in Lumiverse
 To use the distributed Arnold renderer in Lumiverse, we need to specify that we want to use a distributed renderer in our rig. Here is an example of a rig file that uses the distributed renderer:
@@ -87,4 +91,42 @@ To use the distributed Arnold renderer in Lumiverse, we need to specify that we 
 ```
 Notice the distributed block in the "arnold" block. As you can see, `host` specifies the hostname of the remote renderer, `port` specifies the port number that the remote renderer is listening on, and `outputPath` is an *optional* parameter that tells the remote renderer where it should look to clean up any output files that arnold creates from the ass file (can I remove this on the remote renderer side?). If you leave it out, the remote renderer will still work.
 
-That's all there is to it! If the remote render server is running, you can use any patch that extends `ArnoldPatch` and all your rendering will happen on the remote server.
+Other than this, the interface that the remote renderer extends should be identical to that of whatever you use locally for an `ArnoldAnimationPatch`. While we're on that subject, the remote renderer is only guaranteed to work for the ArnoldAnimationPatch, though theoretically it should work for any patch that extends `ArnoldPatch` as long as you make the right calls to `init(this->toJSON())`, `render(devices)`, etc to give the interface the information it needs. Here is an example test script that runs correctly:
+
+```
+#include <LumiverseCore.h>
+#include <iostream>
+#include <chrono>
+#include <thread>
+
+using namespace Lumiverse;
+using namespace std;
+
+int main()
+{
+	string pathToRig = "./testDistributedRender.rig.json"; // contains distributed json entries
+	Rig rig(pathToRig);
+
+	ArnoldAnimationPatch *patch = (ArnoldAnimationPatch *)rig.getPatch("arnold");
+	const set<Device *> devices = rig.getDeviceRaw();
+	rig.run();
+
+	patch->renderSingleFrame(devices, ".", "output");
+
+	// Add a parameter to the device. Parameters are controlled over the network.
+	for (auto i = devices.begin(); i != devices.end(); i++) {
+		LumiverseFloat *intensity = new LumiverseFloat((*i)->getFloat("intensity"));
+		*intensity += 500.f;
+		(*i)->setParam("intensity", (LumiverseType*) intensity);
+	}
+	patch->getArnoldInterface()->setOptionParameter("AA_samples", 3);
+
+	patch->renderSingleFrame(devices, ".", "output_brighter");
+
+
+	patch->getArnoldInterface()->setOptionParameter("width", 980);
+	patch->getArnoldInterface()->setOptionParameter("height", 700);
+	patch->renderSingleFrame(devices, ".", "output_diff_dimens");
+	return 0;
+}
+```
