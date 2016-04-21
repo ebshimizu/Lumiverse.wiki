@@ -20,9 +20,9 @@ This is a python script that you can run to set up and build the module that wil
     python node_make.py -i <semicolon_delimited_include_paths_list> -l <semicolon_delimited_libs>
 
 ### parameters
-1. The first parameter is a semicolon delimited list of include paths. This should paths to all include files that that need to be used when building the application. Theoretically this should just be libjson and Lumiverse.
+1. The first parameter is a semicolon delimited list of include paths. This should paths to all include files that that need to be used when building the application. Theoretically this should just be libjson and Lumiverse. Here is an example: `M_INCLUDE_PATH=/usr3/dcv/arnold/include;/usr3/dcv/lumiverse_install/include`
 
-2. The second parameter is a semicolon delimited list of libraries that need to be linked into the module. This includes arnold shared libraries, LumiverseCore, libjson, LumiverseCoreShared, clp, and whatever else is needed.
+2. The second parameter is a semicolon delimited list of libraries that need to be linked into the module. This includes arnold shared libraries, LumiverseCore, libjson, LumiverseCoreShared, clp, and whatever else is needed. Example: `M_LIBS=/usr3/dcv/MtoA/bin/libai.so;/usr3/dcv/lumiverse_install/Release/lib/libLumiverseCore.a;/usr3/dcv/lumiverse_install/Release/lib/libLumiverse    ShowControl.a;/usr3/dcv/lumiverse_install/Release/lib/liblibjson.a;/usr3/dcv/lumiverse_install/Release/lib/libclp.a`
 
 
 node_make.py will use the include path and library path you gave it to output a `binding.gyp` file that node uses to determine how to build the dumiverse module. If for some reason you intend to be calling `python node_make.py` more than once, you can set environment variables `M_INCLUDE_PATHS` and `M_LIBS` to avoid having to pass the same parameters every time you build the project.
