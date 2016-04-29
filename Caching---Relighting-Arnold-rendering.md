@@ -36,7 +36,11 @@ To use caching with the distributed renderer, all you need to do is include JSON
 
 ## Color bug
 There is a weird bug in the caching (or potentially somewhere else in Lumiverse) where we're not getting the correct value back from Arnold when we render. Here is a workflow to reproduce the issue:
+
 1. Select a light node to render. Say it has RGB channels [.753, .351, 0].
+
 2. Let m = [.753, .351, 0] be the RGB channel vector, X = [the image basis rendered when you tell Arnold the light at the node has the channels at m], let Y = [the image returned from Arnold when the light node is rendered with white light].
+
 3. Currently, for some reason, X != m * Y. In other words, if we tell Arnold what the RGB channels are before an image is rendered, we're getting different results than if we render the scene with white light and then project the pixels onto the RGB channels afterwards.
+
 4. After some discussion, it appears that this may be an issue with the buffer driver engine, as the pixel values returned by Arnold do not look correct compared to what we would expect.
