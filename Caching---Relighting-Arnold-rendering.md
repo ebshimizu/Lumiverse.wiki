@@ -10,10 +10,10 @@ To use it, all you need to do is include the following JSON entry in your rig's 
 At that point, Lumiverse should automatically switch to using relighting. Note that the first time you render a device will likely be pretty slow because Lumiverse has to create a basis image for each lighting device at the maximum image dimensions (1920 x 980) with a full light spectrum.
 
 ## Dependencies
-An Arnold SDK
-Lumiverse
-OpenEXR 2-2
-Ilmbase 2-2
+- An Arnold SDK
+- Lumiverse
+- OpenEXR 2-2
+- Ilmbase 2-2
 
 NOTE: The only way that anyone can figure out how to build OpenEXR on windows is to disable shared libraries. Do that and it should work fine.
 
